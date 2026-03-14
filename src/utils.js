@@ -54,7 +54,7 @@ export function getLocalData(initialState){
     const parsed = JSON.parse(stored)
 
     return {
-      favs: parsed.favs ?? []
+      favs: parsed.favs
     }
   }
     

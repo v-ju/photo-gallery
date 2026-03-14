@@ -6,8 +6,10 @@ import Spinner from "./Spinner"
 import { useReducer, useEffect, useState, useCallback, useMemo } from "react"
 
 function PhotoGrid() {
+
     const [query, setQuery] = useState("")
     const [state, dispatch] = useReducer(reducer, { favs: [] }, getLocalData)
+
     const {photos, error, loading} = useFetchPhotos()
 
     const handleSearch = useCallback((e) => {
@@ -34,13 +36,12 @@ function PhotoGrid() {
     if(loading){
         return <Spinner/>
     }
+    
     if(error){
         return <div><Error err={error}/></div>
     }
 
-    
-
-    return (<>
+  return (<>
        <div className="">
             <Navbar favCount={(state.favs || []).length} query={query} handleSearch={handleSearch}/>            
             <div className="w-full mx-auto z-0 grid grid-cols-1 md:top-20 top-15 md:grid-cols-2 lg:grid-cols-4 absolute items-start">

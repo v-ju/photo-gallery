@@ -1,4 +1,4 @@
-import { Heart } from "lucide-react"
+ import { Heart } from "lucide-react"
 
 function Navbar({favCount, query, handleSearch}) {
   return (
